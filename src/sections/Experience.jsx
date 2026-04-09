@@ -4,15 +4,55 @@ import { OrbitControls } from '@react-three/drei';
 
 import Developer from '../components/Developer.jsx';
 import CanvasLoader from '../components/Loading.jsx';
-import { workExperiences } from '../constants/index.js';
 
-const WorkExperience = () => {
+// Data customized from your resume [cite: 9, 16, 17, 18, 19, 21]
+const technicalSkills = [
+  {
+    id: 1,
+    name: 'Full-Stack Development',
+    pos: 'MERN Stack & Next.js 14',
+    duration: 'Expertise',
+    title: "Building high-performance applications using React, Next.js, and Node.js. Optimized API routes to enhance speed by 30%[cite: 7, 24, 26].",
+    icon: '/assets/react.svg',
+    animation: 'victory',
+  },
+  {
+    id: 2,
+    name: 'Backend & Databases',
+    pos: 'PostgreSQL, MongoDB, Prisma',
+    duration: 'Core Strength',
+    title: "Architecting secure backends with PostgreSQL (Neon) and MongoDB. Experienced in ACID compliance and real-time predictions[cite: 18, 36, 42].",
+    icon: '/assets/mongo.svg',
+    animation: 'clapping',
+  },
+  {
+    id: 3,
+    name: 'Cloud & DevTools',
+    pos: 'Vercel, Git, Clerk',
+    duration: 'Deployment',
+    title: "Managing serverless functions on Vercel and secure Auth via Clerk. Standardized workflows using Git branching strategies[cite: 19, 20, 35, 50].",
+    icon: '/assets/git.svg',
+    animation: 'salute',
+  },
+  {
+    id: 4,
+    name: 'Design & Animations',
+    pos: 'Tailwind CSS, Framer Motion',
+    duration: 'UI/UX focus',
+    title: "Achieving 95+ Lighthouse scores with responsive designs and smooth Framer Motion interactions[cite: 17, 37, 49].",
+    icon: '/assets/framer.svg',
+    animation: 'idle',
+  },
+];
+
+const TechnicalSkills = () => {
   const [animationName, setAnimationName] = useState('idle');
 
   return (
-    <section className="c-space my-20" id="work">
+    <section className="c-space my-2" id="skills">
       <div className="w-full text-white-600">
-        <p className="head-text">My Work Experience</p>
+        {/* Updated Heading */}
+        <p className="head-text">My Technical Skills</p>
 
         <div className="work-container">
           <div className="work-canvas">
@@ -30,7 +70,7 @@ const WorkExperience = () => {
 
           <div className="work-content">
             <div className="sm:py-10 py-5 sm:px-5 px-2.5">
-              {workExperiences.map((item, index) => (
+              {technicalSkills.map((item, index) => (
                 <div
                   key={index}
                   onClick={() => setAnimationName(item.animation.toLowerCase())}
@@ -39,9 +79,8 @@ const WorkExperience = () => {
                   className="work-content_container group">
                   <div className="flex flex-col h-full justify-start items-center py-2">
                     <div className="work-content_logo">
-                      <img className="w-full h-full" src={item.icon} alt="" />
+                      <img className="w-full h-full" src={item.icon} alt={item.name} />
                     </div>
-
                     <div className="work-content_bar" />
                   </div>
 
@@ -50,7 +89,9 @@ const WorkExperience = () => {
                     <p className="text-sm mb-5">
                       {item.pos} -- <span>{item.duration}</span>
                     </p>
-                    <p className="group-hover:text-white transition-all ease-in-out duration-500">{item.title}</p>
+                    <p className="group-hover:text-white transition-all ease-in-out duration-500 text-sm">
+                      {item.title}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -62,4 +103,4 @@ const WorkExperience = () => {
   );
 };
 
-export default WorkExperience;
+export default TechnicalSkills;
